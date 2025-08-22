@@ -1,0 +1,38 @@
+{
+	"vampire_run": {
+		"-ep": "RSTC",
+		"-updr": "off",
+		"-fde": "none",
+		"-nm": 0,
+		"-s": 0,
+		"-awr": "1:1",
+		"-sa": "discount",
+		"-fsr": "off",
+		"-av": "off"
+	},
+	"formulas": {
+			" require(depend(X0)) | ~require(X0) ":9,
+			" require(clang) ":12,
+			" ~require(libc) ":13,
+			" sQ0_eqProxy(depend(clang),llvm) ":15,
+			" sQ0_eqProxy(depend(llvm),libc) ":16,
+			" ~sQ0_eqProxy(X0,X1) | ~require(X0) | require(X1) ":18,
+			" require(depend(clang)) ":23,
+			" ~require(depend(clang)) | require(llvm) ":34,
+			" ~sQ0_eqProxy(X0,libc) | ~require(X0) ":41,
+			" ~require(depend(llvm)) ":82,
+			" require(llvm) ":88,
+			" ~require(llvm) ":103,
+			" $false ":115
+
+	},
+	"proof": [115, [103, [82, [41, [18], [13]], [16]], [9]], [88, [34, [18], [15]], [23, [9], [12]]]],
+	"resolution": {
+		"active": [9, 12, 13, 15, 16, 18, 19, 20, 23],
+		"passive": [17, 21, 22, 24],
+		"unprocessed": [25],
+		"premises": [23,9],
+		"conclusion": 25,
+		"mgu": [{"X0":"depend(clang)"}, {}]
+	}
+}

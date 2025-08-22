@@ -1,0 +1,36 @@
+{
+	"vampire_run": {
+		"-ep": "off",
+		"-updr": "off",
+		"-fde": "none",
+		"-nm": 0,
+		"-s": 0,
+		"-awr": "1:1",
+		"-sa": "discount",
+		"-fsr": "off",
+		"-av": "off"
+	},
+	"formulas": {
+							
+			" require(depend(X0)) | ~require(X0) ":9,
+			" depend(clang) = llvm ":10,
+			" depend(llvm) = libc ":11,
+			" require(clang) ":12,
+			" ~require(libc) ":13,
+			" require(depend(clang)) ":15,
+			" require(llvm) ":19,
+			" require(depend(llvm)) ":20,
+			" require(libc) ":21,
+			" $false ":22
+
+	},
+	"proof": [22, [21, [20, [19, [15, [9], [12]], [10]], [9]], [11]], [13]],
+	"resolution": {
+		"active": [9,10,11,12,13],
+		"passive": [],
+		"unprocessed": [14,15,16,17,18,19],
+		"premises": [12,9],
+		"conclusion": 15,
+		"mgu": [{"X0": "clang"}, {}]
+	}
+}
